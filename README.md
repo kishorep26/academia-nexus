@@ -8,12 +8,13 @@ A Java web application for managing training institutes, students, courses, facu
 
 ## 🛠️ Technology Stack
 
-- **Backend:** Java 11, JSP, Servlets
-- **Database:** TiDB Cloud (MySQL compatible)
-- **Build Tool:** Maven
-- **Server:** Apache Tomcat 9.0
-- **Deployment:** Render (Docker)
-- **Logging:** SLF4J with Logback
+- **Backend:** Java 25 (LTS), Jakarta Servlet 6.1 / Jakarta Pages (JSP) 4.0, JDBC
+- **Database:** TiDB Cloud (MySQL compatible), MySQL Connector/J 26.10, Apache Commons DBCP2 connection pool
+- **Build Tool:** Maven 3.10 via the Maven Wrapper (`./mvnw`)
+- **Server:** Apache Tomcat 11.0
+- **Deployment:** Render (Docker: `eclipse-temurin:25-jdk` build, `tomcat:11.0-jre25-temurin` runtime)
+- **Logging:** SLF4J 2 with Logback 1.6
+- **Testing:** JUnit 6 (Jupiter); CI on GitHub Actions with a MySQL service
 
 ## 📁 Project Structure
 
@@ -31,6 +32,8 @@ TrainingInstitute/
 │   │   ├── resources/           # Configuration files
 │   │   └── webapp/              # JSP pages, CSS, JS
 │   └── test/                    # Test files
+├── .mvn/wrapper/                # Maven Wrapper configuration
+├── mvnw, mvnw.cmd               # Maven Wrapper scripts
 ├── Dockerfile                   # Docker configuration
 ├── pom.xml                      # Maven dependencies
 └── database.sql                 # Complete database schema & data
@@ -88,11 +91,30 @@ See `database.sql` for complete schema.
 | `DB_USER` | Database username | `root` |
 | `DB_PASS` | Database password | `password123` |
 
-### Application Properties
+### Logging
 
-Located in `src/main/resources/logback.xml`:
-- Log level configuration
-- Log file location
-- Console output settings
+`src/main/resources/logback.xml` logs to the console (Tomcat's `catalina.out` / container logs).
+
+## 🧪 Build and Run Locally
+
+Requires JDK 25; Maven is downloaded by the wrapper.
+
+```bash
+./mvnw verify                 # compile (javac -Xlint:all -Werror) and run unit tests
+```
+
+Database integration tests run when `DB_URL`, `DB_USER` and `DB_PASS` point at a MySQL database loaded from `database.sql`:
+
+```bash
+mysql -u root institute < database.sql
+DB_URL=jdbc:mysql://localhost:3306/institute DB_USER=root DB_PASS=secret ./mvnw verify
+```
+
+Deploy `target/TrainingInstitute.war` to Tomcat 11, or build the Docker image:
+
+```bash
+docker build -t academia-nexus .
+docker run -p 8080:8080 -e DB_URL=... -e DB_USER=... -e DB_PASS=... academia-nexus
+```
 
 Built as part of NTT Data case study project.
