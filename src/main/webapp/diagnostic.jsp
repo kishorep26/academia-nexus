@@ -1,11 +1,12 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1" %>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
     <%@ page import="java.sql.*" %>
         <%@ page import="com.nttdatacasestudy.connection.DbDetails" %>
+        <%@ page import="com.nttdatacasestudy.connection.DbConnection" %>
             <!DOCTYPE html>
             <html>
 
             <head>
-                <meta charset="ISO-8859-1">
+                <meta charset="UTF-8">
                 <title>Environment Check</title>
                 <style>
                     body {
@@ -72,16 +73,21 @@
                 </div>
 
                 <h2>Database Connection Test:</h2>
-                <% Connection conn=null; String status="" ; String errorMsg="" ; try {
-                    Class.forName(DbDetails.DRIVER_NAME); conn=DriverManager.getConnection(DbDetails.getJdbcUrl(),
-                    DbDetails.getUserName(), DbDetails.getPassword()); status="success" ; Statement
-                    stmt=conn.createStatement(); ResultSet rs=stmt.executeQuery("SELECT COUNT(*) as count FROM
-                    student"); if (rs.next()) { int studentCount=rs.getInt("count");
-                    errorMsg="Connected successfully! Found " + studentCount + " students in database." ; } rs.close();
-                    stmt.close(); } catch (ClassNotFoundException e) { status="error" ;
-                    errorMsg="MySQL Driver not found: " + e.getMessage(); } catch (SQLException e) { status="error" ;
-                    errorMsg="Database connection failed: " + e.getMessage(); } finally { if (conn !=null) { try {
-                    conn.close(); } catch (SQLException e) { } } } %>
+                <%
+                    String status = "";
+                    String errorMsg = "";
+                    try (Connection conn = DbConnection.getDatabaseConnection();
+                         Statement stmt = conn.createStatement();
+                         ResultSet rs = stmt.executeQuery("SELECT COUNT(*) AS count FROM student")) {
+                        status = "success";
+                        if (rs.next()) {
+                            errorMsg = "Connected successfully! Found " + rs.getInt("count") + " students in database.";
+                        }
+                    } catch (SQLException | IllegalStateException e) {
+                        status = "error";
+                        errorMsg = "Database connection failed: " + e.getMessage();
+                    }
+                %>
 
                     <div class="status <%= status %>">
                         <%= status.equals("success") ? "✓" : "✗" %> Database Connection
