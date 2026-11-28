@@ -1,12 +1,13 @@
 package com.nttdatacasestudy.dao.test;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.nttdatacasestudy.dao.InstituteDAO;
 import com.nttdatacasestudy.daoimpl.InstituteDAOImpl;
 import com.nttdatacasestudy.dto.Institute;
 import com.nttdatacasestudy.exceptions.DAOException;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 
 /**
  * This class contains the institute dao testing details.
@@ -16,12 +17,13 @@ import org.junit.Test;
  * @version 1.2
  */
 
+@EnabledIfEnvironmentVariable(named = "DB_URL", matches = ".+", disabledReason = "integration test: needs a MySQL database (DB_URL, DB_USER, DB_PASS)")
 public class TestInstituteDAO {
 
   InstituteDAO institutedao = new InstituteDAOImpl();
 
   @Test
-    public void testAddNewInstitute_Pass() throws DAOException {
+    void testAddNewInstitute_Pass() throws DAOException {
     Institute institute = new Institute();
 
     institute.setInstituteID(40);
@@ -32,25 +34,35 @@ public class TestInstituteDAO {
     institute.setSeats(510);
 
     assertTrue(institutedao.addNewInstitution(institute));
+    assertTrue(institutedao.deleteInstitute(40)); // clean up so the test is repeatable
 
   }
 
   @Test
-    public void testValidateInstituteLogin() throws DAOException {
+    void testValidateInstituteLogin() throws DAOException {
     Institute institute = new Institute();
-    institute.setInstituteID(11);
-    institute.setInstitutePassword("NHCE1234");
+    institute.setInstituteID(2);
+    institute.setInstitutePassword("NHCE123");
 
     assertTrue(institutedao.validateInstituteForLogin(institute));
   }
     
   @Test
-    public void testDeleteInstitute() throws DAOException {
-    assertTrue(institutedao.deleteInstitute(40));
+    void testDeleteInstitute() throws DAOException {
+    Institute institute = new Institute();
+    institute.setInstituteID(41);
+    institute.setInstituteName("Temp");
+    institute.setInstitutePassword("temp123");
+    institute.setAffiliationDate("2000-01-01");
+    institute.setAddress("temp");
+    institute.setSeats(1);
+    assertTrue(institutedao.addNewInstitution(institute));
+
+    assertTrue(institutedao.deleteInstitute(41));
   }
     
   @Test
-    public void testUpdateInstitute() throws DAOException {
+    void testUpdateInstitute() throws DAOException {
     Institute institute = new Institute();
     institute.setInstituteID(20);
     institute.setInstitutePassword("KSIT123");

@@ -1,9 +1,10 @@
 package com.nttdatacasestudy.dao.test;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 
 import com.nttdatacasestudy.dao.AdminDAO;
 import com.nttdatacasestudy.daoimpl.AdminDAOImpl;
@@ -20,11 +21,12 @@ import com.nttdatacasestudy.exceptions.DAOException;
  * @version 1.2
  */
 
+@EnabledIfEnvironmentVariable(named = "DB_URL", matches = ".+", disabledReason = "integration test: needs a MySQL database (DB_URL, DB_USER, DB_PASS)")
 public class TestAdminDAO {
 
 
   @Test
-  public void testValidateAdminLogin_Positive() throws DAOException {
+  void testValidateAdminLogin_Positive() throws DAOException {
     AdminDAO admindao = new AdminDAOImpl();
     Admin admin = new Admin();
     admin.setAdminID("admin");
@@ -34,7 +36,7 @@ public class TestAdminDAO {
   }
 
   @Test
-  public void testValidateAdminLogin_Negative() throws DAOException {
+  void testValidateAdminLogin_Negative() throws DAOException {
     AdminDAO admindao = new AdminDAOImpl();
     Admin admin = new Admin();
     admin.setAdminID("admin");
