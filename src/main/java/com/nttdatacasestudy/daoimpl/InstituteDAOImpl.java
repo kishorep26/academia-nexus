@@ -75,7 +75,7 @@ public class InstituteDAOImpl implements InstituteDAO {
       ResultSet rs = pst.executeQuery();
       if (rs.next()) { // record was found
 
-        LOGGER.warn("Institute Credentials Verified!");
+        LOGGER.info("Institute Credentials Verified!");
         b = true;
       } else {
 

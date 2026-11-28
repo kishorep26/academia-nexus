@@ -75,14 +75,6 @@
 
             <a href="index.jsp" class="btn-home">Go Back Home</a>
 
-            <% // Optional: Show error details if needed for debugging (safe to hide in prod usually) if(exception
-                !=null) { %>
-                <!-- 
-        <div class="technical-details" style="display:block;">
-            <strong>Error:</strong> <%= exception.getMessage() %><br>
-        </div>
-        -->
-                <% } %>
         </div>
 
     </body>

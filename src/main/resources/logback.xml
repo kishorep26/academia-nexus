@@ -1,17 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
-
-    <appender name="FILEAPPENDER" class="ch.qos.logback.core.FileAppender">
-    <file>C:\Users\Kishore Prashanth\Downloads\TrainingInstitute\temp\application.log</file>
-    <append>true</append>
-    <immediateFlush>true</immediateFlush>
-    <encoder>
-        <pattern>%d{HH:mm:ss} %thread %-5level %logger{36}: %msg%n</pattern>
-    </encoder>
+    <!-- Log to stdout so output shows up in Tomcat's console and container logs. -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss} %thread %-5level %logger{36}: %msg%n</pattern>
+        </encoder>
     </appender>
-    
+
     <root level="INFO">
-        <appender-ref ref="FILEAPPENDER"/>
+        <appender-ref ref="CONSOLE"/>
     </root>
-     
 </configuration>

@@ -1,4 +1,3 @@
-<%@page import="ch.qos.logback.core.recovery.ResilientSyslogOutputStream"%>
 <%@page import="com.nttdatacasestudy.dto.AdmissionRequest"%>
 <%@page import="com.nttdatacasestudy.daoimpl.AdmissionRequestDAOImpl"%>
 <%@page import="com.nttdatacasestudy.dao.AdmissionRequestDAO"%>

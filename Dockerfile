@@ -1,29 +1,21 @@
-# Build Stage
-FROM maven:3.8.4-openjdk-11-slim AS build
+# Build stage: Maven Wrapper (pinned in .mvn/wrapper) on JDK 25
+FROM eclipse-temurin:25-jdk AS build
 WORKDIR /app
-COPY pom.xml .
+COPY .mvn .mvn
+COPY mvnw pom.xml ./
 COPY src ./src
-RUN mvn clean package -DskipTests
+# Unit tests run here; DB integration tests are skipped because DB_URL is not set at build time.
+RUN ./mvnw -B package
 
-# Run Stage
-FROM tomcat:9.0-jdk11-openjdk-slim
+# Run stage: Tomcat 11 (Jakarta Servlet 6.1 / JSP 4.0) on a Java 25 JRE
+FROM tomcat:11.0-jre25-temurin
 
-# Copy the WAR file
+RUN rm -rf /usr/local/tomcat/webapps/*
 COPY --from=build /app/target/TrainingInstitute.war /usr/local/tomcat/webapps/ROOT.war
 
 # Disable Tomcat shutdown port (fixes "Invalid shutdown command" errors on Render)
 RUN sed -i 's/port="8005"/port="-1"/' /usr/local/tomcat/conf/server.xml
 
-# Create a startup script that sets environment variables
-RUN echo '#!/bin/bash\n\
-    export DB_URL="${DB_URL}"\n\
-    export DB_USER="${DB_USER}"\n\
-    export DB_PASS="${DB_PASS}"\n\
-    catalina.sh run' > /usr/local/tomcat/bin/start.sh && \
-    chmod +x /usr/local/tomcat/bin/start.sh
-
-# Expose port 8080 (default for Tomcat)
+# DB_URL, DB_USER and DB_PASS are read from the container environment at runtime.
 EXPOSE 8080
-
-# Use the startup script
-CMD ["/usr/local/tomcat/bin/start.sh"]
+CMD ["catalina.sh", "run"]
