@@ -28,21 +28,20 @@ public class AdminDAOImpl implements AdminDAO {
     boolean b = false;
     try (Connection con = DbConnection.getDatabaseConnection()) {
 
-      PreparedStatement pst = null;
-      if (admin.getAdminID() != null) {
-        LOGGER.info("Admin Credentials Verified!");
-        pst = con.prepareStatement("select * from admin " + "where adminID = ? " + "and "
-            + "adminPassword = ?");
-        pst.setString(1, admin.getAdminID());
-        pst.setString(2, admin.getAdminPassword());
-      } else {
-        LOGGER.info("Invalid Admin credentials!");
+      if (admin.getAdminID() == null || admin.getAdminPassword() == null) {
+        return false;
       }
+      PreparedStatement pst = con.prepareStatement(
+          "select * from admin where adminID = ? and adminPassword = ?");
+      pst.setString(1, admin.getAdminID());
+      pst.setString(2, admin.getAdminPassword());
 
       ResultSet rs = pst.executeQuery();
-
-      if (rs.next()) {
-        b = true;
+      b = rs.next();
+      if (b) {
+        LOGGER.info("Admin credentials verified");
+      } else {
+        LOGGER.info("Invalid admin credentials");
       }
     } catch (SQLException e) {
       LOGGER.error(e.getMessage());

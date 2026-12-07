@@ -62,13 +62,13 @@ public class StudentDAOImpl implements StudentDAO {
     boolean b = false;
     try (Connection con = DbConnection.getDatabaseConnection()) {
 
-      PreparedStatement pst = null;
-      if (student.getUserID() != null) {
-        pst = con.prepareStatement("select * from student " + "where userID = ? and"
-            + " studentPassword = ?");
-        pst.setString(1, student.getUserID());
-        pst.setString(2, student.getStudentPassword());
+      if (student.getUserID() == null || student.getStudentPassword() == null) {
+        return false;
       }
+      PreparedStatement pst = con.prepareStatement("select * from student " + "where userID = ? and"
+          + " studentPassword = ?");
+      pst.setString(1, student.getUserID());
+      pst.setString(2, student.getStudentPassword());
       ResultSet rs = pst.executeQuery();
       if (rs.next()) { // record was found
         LOGGER.info("Student Credentials verified!");

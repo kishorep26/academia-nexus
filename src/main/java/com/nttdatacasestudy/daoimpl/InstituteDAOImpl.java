@@ -65,13 +65,13 @@ public class InstituteDAOImpl implements InstituteDAO {
     boolean b = false;
     try (Connection con = DbConnection.getDatabaseConnection()) {
 
-      PreparedStatement pst = null;
-      if (institute.getInstituteID() != -1) {
-        pst = con.prepareStatement(
-            "select * from institute " + "where instituteID = ? and " + "institutePassword = ?");
-        pst.setInt(1, institute.getInstituteID());
-        pst.setString(2, institute.getInstitutePassword());
+      if (institute.getInstituteID() == -1 || institute.getInstitutePassword() == null) {
+        return false;
       }
+      PreparedStatement pst = con.prepareStatement(
+          "select * from institute " + "where instituteID = ? and " + "institutePassword = ?");
+      pst.setInt(1, institute.getInstituteID());
+      pst.setString(2, institute.getInstitutePassword());
       ResultSet rs = pst.executeQuery();
       if (rs.next()) { // record was found
 
