@@ -1,5 +1,9 @@
 # Build stage: Maven Wrapper (pinned in .mvn/wrapper) on JDK 25
 FROM eclipse-temurin:25-jdk AS build
+# The wrapper pins the SHA-256 of the .zip distribution; without unzip it would fetch the .tar.gz and fail that check.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends unzip \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY .mvn .mvn
 COPY mvnw pom.xml ./
