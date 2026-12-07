@@ -1,0 +1,32 @@
+# Keeps the live demo on Render's free tier awake, so it opens instantly from the portfolio.
+# Render puts a free service to sleep after 15 minutes without traffic. GitHub delays frequent scheduled
+# jobs, so instead of a run every few minutes, each run starts every 5 hours and pings every 10 minutes
+# for almost 5 hours itself; runs overlap enough to cover the gaps. This repository is public, so
+# GitHub Actions minutes are free. Scheduled workflows pause after 60 days without repository activity:
+# re-enable from the Actions tab if that happens.
+name: Keep demo awake
+
+on:
+  schedule:
+    - cron: '7 */5 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: keep-awake
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Ping every 10 minutes for about 5 hours
+        run: |
+          end=$((SECONDS + 17400))
+          while [ "$SECONDS" -lt "$end" ]; do
+            curl -s -o /dev/null --max-time 120 -w "$(date -u +%H:%M) %{http_code} in %{time_total}s\n" \
+              https://academia-nexus-8u6b.onrender.com/ || echo "$(date -u +%H:%M) unreachable"
+            sleep 600
+          done
