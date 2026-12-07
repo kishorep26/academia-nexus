@@ -103,8 +103,8 @@ public class AuthFilter extends HttpFilter {
   protected void doFilter(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
       throws IOException, ServletException {
     switch (accessFor(request.getServletPath())) {
-      case Public p -> chain.doFilter(request, response);
-      case Unknown u -> response.sendError(HttpServletResponse.SC_NOT_FOUND);
+      case Public _ -> chain.doFilter(request, response);
+      case Unknown _ -> response.sendError(HttpServletResponse.SC_NOT_FOUND);
       case Restricted(Role role) -> {
         HttpSession session = request.getSession(false);
         if (session != null && session.getAttribute(role.sessionAttribute()) != null) {

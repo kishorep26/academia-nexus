@@ -4,6 +4,9 @@ import com.nttdatacasestudy.connection.DbConnection;
 import com.nttdatacasestudy.dao.InstituteDAO;
 import com.nttdatacasestudy.dto.Institute;
 import com.nttdatacasestudy.exceptions.DAOException;
+import com.nttdatacasestudy.security.CredentialStore;
+import com.nttdatacasestudy.security.CredentialStore.Account;
+import com.nttdatacasestudy.security.PasswordHasher;
 import com.nttdatacasestudy.mapper.InstituteRecordMapperImpl;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -37,7 +40,7 @@ public class InstituteDAOImpl implements InstituteDAO {
 
       pst.setInt(1, institute.getInstituteID());
       pst.setString(2, institute.getInstituteName());
-      pst.setString(3, institute.getInstitutePassword());
+      pst.setString(3, PasswordHasher.hash(institute.getInstitutePassword()));
       pst.setString(4, institute.getAffiliationDate());
       pst.setString(5, institute.getAddress());
       pst.setInt(6, institute.getSeats());
@@ -62,30 +65,17 @@ public class InstituteDAOImpl implements InstituteDAO {
   @Override
   public boolean validateInstituteForLogin(Institute institute) throws DAOException {
     LOGGER.trace("Executing validateInstituteForLogin");
-    boolean b = false;
+    if (institute.getInstituteID() == -1 || institute.getInstitutePassword() == null) {
+      return false;
+    }
     try (Connection con = DbConnection.getDatabaseConnection()) {
-
-      if (institute.getInstituteID() == -1 || institute.getInstitutePassword() == null) {
-        return false;
-      }
-      PreparedStatement pst = con.prepareStatement(
-          "select * from institute " + "where instituteID = ? and " + "institutePassword = ?");
-      pst.setInt(1, institute.getInstituteID());
-      pst.setString(2, institute.getInstitutePassword());
-      ResultSet rs = pst.executeQuery();
-      if (rs.next()) { // record was found
-
-        LOGGER.info("Institute Credentials Verified!");
-        b = true;
-      } else {
-
-        LOGGER.warn("Invalid Institute Credentials");
-      }
+      boolean valid = CredentialStore.verify(con, Account.INSTITUTE, institute.getInstituteID(), institute.getInstitutePassword());
+      LOGGER.info(valid ? "institute credentials verified" : "Invalid institute credentials");
+      return valid;
     } catch (SQLException e) {
       LOGGER.error(e.getMessage());
-      System.out.println("ERROR! Check Logs");
+      return false;
     }
-    return b;
   }
 
   @Override
@@ -143,15 +133,18 @@ public class InstituteDAOImpl implements InstituteDAO {
     LOGGER.trace("Executing updateInstituteRecord");
     boolean b = false;
     try (Connection con = DbConnection.getDatabaseConnection()) {
-      PreparedStatement pst = con.prepareStatement("update institute set instituteName = ?,"
-          + " institutePassword = ?, " + " " + "address = ?, seats = ? where instituteID = ?");
+      PreparedStatement pst = con.prepareStatement(
+          "update institute set instituteName = ?, address = ?, seats = ? where instituteID = ?");
 
       pst.setString(1, institute.getInstituteName());
-      pst.setString(2, institute.getInstitutePassword());
-      pst.setString(3, institute.getAddress());
-      pst.setInt(4, institute.getSeats());
-      pst.setInt(5, institute.getInstituteID());
+      pst.setString(2, institute.getAddress());
+      pst.setInt(3, institute.getSeats());
+      pst.setInt(4, institute.getInstituteID());
       int count = pst.executeUpdate();
+      String password = institute.getInstitutePassword();
+      if (count > 0 && password != null && !password.isBlank()) {
+        CredentialStore.updatePassword(con, Account.INSTITUTE, institute.getInstituteID(), password);
+      }
 
       if (count > 0) {
         LOGGER.info("Institution Details Updated");

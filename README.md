@@ -114,6 +114,10 @@ See `database.sql` for complete schema.
 | `DB_URL` | Database connection URL | `mysql://user:pass@host:port/db` |
 | `DB_USER` | Database username | `root` |
 | `DB_PASS` | Database password | `password123` |
+| `ADMIN_PASSWORD` | Optional. At startup the admin account's password is set to this (12+ characters), replacing the seed value | (secret) |
+| `ADMIN_ID` | Optional. Admin account that `ADMIN_PASSWORD` applies to | `admin` |
+
+Passwords are stored as salted PBKDF2-HMAC-SHA256 hashes. On startup the app widens the password columns if needed and hashes any password still stored in plaintext (for example the seed rows in `database.sql`), so the seed file can stay readable.
 
 ### Logging
 

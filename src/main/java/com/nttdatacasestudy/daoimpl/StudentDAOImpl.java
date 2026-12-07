@@ -4,6 +4,9 @@ import com.nttdatacasestudy.connection.DbConnection;
 import com.nttdatacasestudy.dao.StudentDAO;
 import com.nttdatacasestudy.dto.Student;
 import com.nttdatacasestudy.exceptions.DAOException;
+import com.nttdatacasestudy.security.CredentialStore;
+import com.nttdatacasestudy.security.CredentialStore.Account;
+import com.nttdatacasestudy.security.PasswordHasher;
 import com.nttdatacasestudy.mapper.StudentRecordMapperImpl;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -37,7 +40,7 @@ public class StudentDAOImpl implements StudentDAO {
       pst.setString(2, student.getEmailID());
       pst.setString(3, student.getStudentName());
       pst.setString(4, student.getQualification());
-      pst.setString(5, student.getStudentPassword());
+      pst.setString(5, PasswordHasher.hash(student.getStudentPassword()));
       pst.setString(6, student.getNumber());
       pst.setString(7, student.getAddress());
 
@@ -59,27 +62,17 @@ public class StudentDAOImpl implements StudentDAO {
   @Override
   public boolean validateStudentForLogin(Student student) throws DAOException {
     LOGGER.trace("Executing validateStudentForLogin");
-    boolean b = false;
-    try (Connection con = DbConnection.getDatabaseConnection()) {
-
-      if (student.getUserID() == null || student.getStudentPassword() == null) {
-        return false;
-      }
-      PreparedStatement pst = con.prepareStatement("select * from student " + "where userID = ? and"
-          + " studentPassword = ?");
-      pst.setString(1, student.getUserID());
-      pst.setString(2, student.getStudentPassword());
-      ResultSet rs = pst.executeQuery();
-      if (rs.next()) { // record was found
-        LOGGER.info("Student Credentials verified!");
-        b = true;
-      } else {
-        LOGGER.info("Invalid Student credentials!");
-      }
-    } catch (SQLException e) {
-      e.printStackTrace();
+    if (student.getUserID() == null || student.getStudentPassword() == null) {
+      return false;
     }
-    return b;
+    try (Connection con = DbConnection.getDatabaseConnection()) {
+      boolean valid = CredentialStore.verify(con, Account.STUDENT, student.getUserID(), student.getStudentPassword());
+      LOGGER.info(valid ? "student credentials verified" : "Invalid student credentials");
+      return valid;
+    } catch (SQLException e) {
+      LOGGER.error(e.getMessage());
+      return false;
+    }
   }
 
   @Override
@@ -111,17 +104,19 @@ public class StudentDAOImpl implements StudentDAO {
     boolean b = false;
     try (Connection con = DbConnection.getDatabaseConnection()) {
       PreparedStatement pst = con.prepareStatement("update student set emailID = ?,"
-          + " studentName = ?, qualification = ?,"
-          + " studentPassword = ?, number = ?, address = ? where userID = ?");
+          + " studentName = ?, qualification = ?, number = ?, address = ? where userID = ?");
 
       pst.setString(1, student.getEmailID());
       pst.setString(2, student.getStudentName());
       pst.setString(3, student.getQualification());
-      pst.setString(4, student.getStudentPassword());
-      pst.setString(5, student.getNumber());
-      pst.setString(6, student.getAddress());
-      pst.setString(7, student.getUserID());
+      pst.setString(4, student.getNumber());
+      pst.setString(5, student.getAddress());
+      pst.setString(6, student.getUserID());
       int count = pst.executeUpdate();
+      String password = student.getStudentPassword();
+      if (count > 0 && password != null && !password.isBlank()) {
+        CredentialStore.updatePassword(con, Account.STUDENT, student.getUserID(), password);
+      }
 
       if (count > 0) {
         LOGGER.info("Student Details updated!");

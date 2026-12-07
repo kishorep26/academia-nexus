@@ -108,7 +108,7 @@
 </head>
 <body>
 <div class="contact-clean">
-    <form action="AddNewFeedback.jsp">
+    <form action="AddNewFeedback.jsp" method="post">
         <h2 class="text-center">Feedback Form</h2>
     
    		 <div class="form-group"><input class="form-control" type="text" name="instituteid" placeholder="Enter Institute ID " id = "instituteid"></div>

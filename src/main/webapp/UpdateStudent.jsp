@@ -166,7 +166,7 @@
         <tr>
             <td>
             	<label class="control-label" for="studentpassword">Enter Student Password</label> 
-                <input type="password" class="form-control" id="studentpassword" name="studentpassword" placeholder="********"/>
+                <input type="password" class="form-control" id="studentpassword" name="studentpassword" placeholder="Leave blank to keep your current password" autocomplete="new-password"/>
             </td>
         </tr>
         <tr>
@@ -240,20 +240,14 @@
 										.getElementById("studentaddress").value;
 										
 										
-										var url = "StudentUpdate.jsp?userid="
-												+ userid
-												+ "&email="
-												+ email
-												+ "&studentname="
-												+ studentname
-												+ "&qualification="
-												+ qualification
-												+ "&studentpassword="
-												+ studentpassword
-												+"&number="
-												+ number
-												+"&studentaddress="
-												+address;
+										var body = new URLSearchParams({
+											email: email,
+											studentname: studentname,
+											qualification: qualification,
+											studentpassword: studentpassword,
+											number: number,
+											studentaddress: address
+										}).toString();
 
 										modal.style.display = "none";
 
@@ -266,8 +260,9 @@
 
 										try {
 											request.onreadystatechange = getStudentResponse;
-											request.open("GET", url, true);
-											request.send();
+											request.open("POST", "StudentUpdate.jsp", true);
+											request.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+											request.send(body);
 										} catch (e) {
 											alert("Unable to connect to server");
 										}

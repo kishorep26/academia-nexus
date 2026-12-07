@@ -107,7 +107,7 @@
 </head>
 <body>
 <div class="contact-clean">
-    <form action="AddingNewFaculty.jsp">
+    <form action="AddingNewFaculty.jsp" method="post">
         <h2 class="text-center">Add New Faculty</h2>
         <!-- <div class="form-group"><input class="form-control" type="text" name="facultyid" id="facultyid" placeholder="Enter Faculty ID" required></div> -->
         <div class="form-group"><input class="form-control" type="text" name="facultyname" id="facultyname" placeholder="Enter Faculty Name" required></div>

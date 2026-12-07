@@ -3,7 +3,12 @@
 <%@page import="com.nttdatacasestudy.dto.Student"%>
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
+<%@page import="jakarta.servlet.http.HttpServletResponse"%>
 <%
+if (!"POST".equals(request.getMethod())) {
+	response.sendError(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
+	return;
+}
 
 String email = request.getParameter("email");
 String studentname = request.getParameter("studentname");

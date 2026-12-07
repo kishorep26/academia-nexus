@@ -23,7 +23,7 @@ SET FOREIGN_KEY_CHECKS=1;
 -- ============================================
 CREATE TABLE admin (
   adminID varchar(20) NOT NULL,
-  adminPassword varchar(15) NOT NULL,
+  adminPassword varchar(255) NOT NULL,
   PRIMARY KEY (adminID)
 );
 
@@ -35,7 +35,7 @@ INSERT INTO admin VALUES ('admin','admin123');
 CREATE TABLE institute (
   instituteID int NOT NULL,
   instituteName varchar(50) DEFAULT NULL,
-  institutePassword varchar(15) NOT NULL,
+  institutePassword varchar(255) NOT NULL,
   affiliationDate varchar(20) NOT NULL,
   address varchar(100) NOT NULL,
   seats int NOT NULL,
@@ -64,7 +64,7 @@ CREATE TABLE student (
   emailID varchar(20) NOT NULL,
   studentName varchar(40) NOT NULL,
   qualification varchar(20) NOT NULL,
-  studentPassword varchar(15) NOT NULL,
+  studentPassword varchar(255) NOT NULL,
   number varchar(13) NOT NULL,
   address varchar(100) NOT NULL,
   PRIMARY KEY (userID)

@@ -8,8 +8,9 @@ package com.nttdatacasestudy.exceptions;
  * @version 1.2
  */
 
-@SuppressWarnings("serial")
 public class DAOException extends Exception {
+
+  private static final long serialVersionUID = 1L;
 
   public DAOException() {
     super();
