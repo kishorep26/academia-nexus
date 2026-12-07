@@ -4,33 +4,8 @@
       <%@page import = "com.nttdatacasestudy.dto.Admin" %>
      <%@page import = "com.nttdatacasestudy.dao.AdminDAO" %>
      <%@page import = "com.nttdatacasestudy.daoimpl.AdminDAOImpl" %>
-     <%@page import="java.sql.ResultSet"%>
-		<%@page import="java.sql.SQLException"%>
-		<%@page import="java.sql.PreparedStatement"%>
-		<%@page import="com.nttdatacasestudy.connection.DbConnection"%>
-		<%@page import="java.sql.Connection"%>
     
     
-    <%
-    session = request.getSession(false);
-   	if(session.getAttribute("adminid") != null)
-   	{
-   		try (Connection con = DbConnection.getDatabaseConnection())
-   		{
-   			PreparedStatement pst = con.prepareStatement("select * from admin where adminid = ?");
-   			pst.setString(1, session.getAttribute("adminid").toString());
-   			ResultSet rs = pst.executeQuery();
-   			if(rs.next())
-   			{
-   				session.setAttribute("adminpass",rs.getString("adminpassword"));
-   			}
-   		}
-   		catch (SQLException e) 
-   		{
-   		      System.out.println(e.getMessage());
-   		    }
-   	}
-    %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -60,6 +35,7 @@
 if(adminDao.validateAdminForLogin(admin))
 {
 	session = request.getSession();
+	request.changeSessionId();
 	session.setAttribute("adminid" , adminId);
 	response.sendRedirect("AdminDashboard.jsp");
 }

@@ -32,6 +32,7 @@
 	if(instituteDao.validateInstituteForLogin(institute))
 	{
 		session = request.getSession();
+		request.changeSessionId();
 		session.setAttribute("instituteid", instituteid);
 		response.sendRedirect("InstituteDashboard.jsp");
 

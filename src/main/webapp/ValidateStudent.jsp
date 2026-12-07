@@ -31,6 +31,7 @@
 	if(studentDao.validateStudentForLogin(student))
 	{
 		session = request.getSession();
+		request.changeSessionId();
 		session.setAttribute("userid", userid);
 		response.sendRedirect("StudentDashboard.jsp");
 

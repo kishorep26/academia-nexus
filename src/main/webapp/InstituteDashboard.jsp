@@ -202,7 +202,7 @@
                     </div>
                     <h3 class="card-title">Add Faculty</h3>
                     <p class="card-description">Register new faculty members to your institution</p>
-                    <a href="AddingNewFaculty.jsp" class="card-btn">
+                    <a href="AddNewFaculty.jsp" class="card-btn">
                         <i class="fas fa-arrow-right me-2"></i>Proceed
                     </a>
                 </div>
