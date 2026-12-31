@@ -71,17 +71,17 @@ CREATE TABLE student (
 );
 
 INSERT INTO student VALUES 
-('kish123','kishore@gmail.com','Kishore Prashanth','CSE Graduate','kishore123','+919845611328','TR Nagar'),
-('prat123','prathiksha@gmail.com','Prathiksha SP','CSE Graduate','prat123','+917259659515','Shivmogga'),
-('shubha123','shubha@gmail.com','Shubha Y','ECE Graduate','shubha123','+918618060496','Tumkur'),
-('pras123','prashwitha@gmail.com','Prashwitha S','CSE Graduate','pras123','+918618774672','Bank Colony'),
-('amogh123','amogh@gmail.com','Amogh R','CSE Graduate','amogh123','+987465413218','Kormangala'),
-('ganesh123','ganesh@gmail.com','Ganesh M','CSE Graduate','ganesh123','+915864987235','Jaynagar'),
-('karan123','karan@gmail.com','Karan R','CSE Graduate','karan123','+916547893545','Brigade'),
-('purshu123','purshu@hotmail.com','Purshotham','ECE Graduate','purshu123','+874692123565','BTM'),
-('shailesh123','shailesh@gmail.com','Shailesh P','Java Certified','shailesh123','+918542365478','Mumbai'),
-('shilp123','shilpa@gmail.com','Shilpa S','IT Graduate','shilp123','+917678280123','Noida'),
-('sumith123','sumith@yahoo.com','Sumith Shetty','IS Graduate','sumith123','+694578813328','Bank Colony');
+('kish123','sample1@example.com','Sample Student 1','CSE Graduate','kishore123','+15555550101','Sample Address 1'),
+('prat123','sample2@example.com','Sample Student 2','CSE Graduate','prat123','+15555550102','Sample Address 2'),
+('shubha123','sample3@example.com','Sample Student 3','ECE Graduate','shubha123','+15555550103','Sample Address 3'),
+('pras123','sample4@example.com','Sample Student 4','CSE Graduate','pras123','+15555550104','Sample Address 4'),
+('amogh123','sample5@example.com','Sample Student 5','CSE Graduate','amogh123','+15555550105','Sample Address 5'),
+('ganesh123','sample6@example.com','Sample Student 6','CSE Graduate','ganesh123','+15555550106','Sample Address 6'),
+('karan123','sample7@example.com','Sample Student 7','CSE Graduate','karan123','+15555550107','Sample Address 7'),
+('purshu123','sample8@example.com','Sample Student 8','ECE Graduate','purshu123','+15555550108','Sample Address 8'),
+('shailesh123','sample9@example.com','Sample Student 9','Java Certified','shailesh123','+15555550109','Sample Address 9'),
+('shilp123','sample10@example.com','Sample Student 10','IT Graduate','shilp123','+15555550110','Sample Address 10'),
+('sumith123','sample11@example.com','Sample Student 11','IS Graduate','sumith123','+15555550111','Sample Address 11');
 
 -- ============================================
 -- Table: course
@@ -113,9 +113,9 @@ CREATE TABLE faculty (
 );
 
 INSERT INTO faculty VALUES 
-(1,'Ratna',1),(2,'Geetha',2),(3,'Lakshmi',3),(4,'Vandana',4),
-(5,'Durgesh',5),(6,'Uma',6),(7,'Srikala',7),(9,'Rani',8),
-(10,'Shailesh',10),(11,'Abhiram',11),(12,'Abhimanyu',12);
+(1,'Sample Faculty 1',1),(2,'Sample Faculty 2',2),(3,'Sample Faculty 3',3),(4,'Sample Faculty 4',4),
+(5,'Sample Faculty 5',5),(6,'Sample Faculty 6',6),(7,'Sample Faculty 7',7),(9,'Sample Faculty 9',8),
+(10,'Sample Faculty 10',10),(11,'Sample Faculty 11',11),(12,'Sample Faculty 12',12);
 
 -- ============================================
 -- Table: admissionrequest
