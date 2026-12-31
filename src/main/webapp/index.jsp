@@ -574,9 +574,9 @@
               <p class="testimonial-text">"The trainer's in-depth knowledge about the concepts is rare and highly
                 appreciated. This program transformed my career!"</p>
               <div class="testimonial-author">
-                <img src="images/prathiksha.jpeg" alt="Prathiksha" class="author-image">
+                <img src="images/prathiksha.jpeg" alt="Sample Student 2" class="author-image">
                 <div class="author-info">
-                  <h5>Prathiksha S Prashanth</h5>
+                  <h5>Sample Student 2</h5>
                   <p>Computer Science, 2021</p>
                 </div>
               </div>
@@ -588,9 +588,9 @@
               <p class="testimonial-text">"The website is easy to access and user-friendly. Registration and course
                 selection was seamless!"</p>
               <div class="testimonial-author">
-                <img src="images/prashwitha.jpeg" alt="Prashwitha" class="author-image">
+                <img src="images/prashwitha.jpeg" alt="Sample Student 4" class="author-image">
                 <div class="author-info">
-                  <h5>Prashwitha Sanil</h5>
+                  <h5>Sample Student 4</h5>
                   <p>Information Science, 2021</p>
                 </div>
               </div>
