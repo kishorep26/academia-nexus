@@ -71,4 +71,9 @@ class AdminAccessTest {
     assertTrue(page.contains("AdminAccess.current().isEnabled()"));
     assertTrue(page.contains("AdminAccess.OFF_MESSAGE"));
   }
+
+  @Test
+  void seedFileDoesNotHoldThePublishedPassword() throws IOException {
+    assertFalse(Files.readString(Path.of("database.sql")).contains(PUBLISHED));
+  }
 }

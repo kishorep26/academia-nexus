@@ -9,9 +9,6 @@ import com.nttdatacasestudy.daoimpl.AdminDAOImpl;
 import com.nttdatacasestudy.dto.Admin;
 import com.nttdatacasestudy.exceptions.DAOException;
 import com.nttdatacasestudy.security.AdminAccess;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
@@ -57,13 +54,6 @@ class TestAdminDAO {
     } finally {
       setStoredPassword("pbkdf2-sha256$locked");
     }
-  }
-
-  /** Needs DB_URL because the Docker build runs the unit tests without database.sql. */
-  @Test
-  @EnabledIfEnvironmentVariable(named = "DB_URL", matches = ".+", disabledReason = "needs the repository's database.sql")
-  void seedFileDoesNotHoldThePublishedPassword() throws IOException {
-    assertFalse(Files.readString(Path.of("database.sql")).contains(PUBLISHED));
   }
 
   private static void setStoredPassword(String value) throws SQLException {

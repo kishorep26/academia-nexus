@@ -6,7 +6,8 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY .mvn .mvn
-COPY mvnw pom.xml ./
+# database.sql is read by a unit test that checks the seed data; it is not part of the final image.
+COPY mvnw pom.xml database.sql ./
 COPY src ./src
 # Unit tests run here; DB integration tests are skipped because DB_URL is not set at build time.
 RUN ./mvnw -B package
