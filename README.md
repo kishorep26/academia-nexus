@@ -69,7 +69,7 @@ TrainingInstitute/
 ## 📊 Database Schema
 
 The application uses 7 tables:
-- `admin` - Admin credentials
+- `admin` - Admin account (its password is not used; see `ADMIN_PASSWORD`)
 - `institute` - Training institutes
 - `student` - Student information
 - `course` - Courses offered
@@ -88,10 +88,10 @@ See `database.sql` for complete schema.
 | `DB_URL` | Database connection URL | `mysql://user:pass@host:port/db` |
 | `DB_USER` | Database username | `root` |
 | `DB_PASS` | Database password | `password123` |
-| `ADMIN_PASSWORD` | Optional. At startup the admin account's password is set to this (12+ characters), replacing the seed value | (secret) |
-| `ADMIN_ID` | Optional. Admin account that `ADMIN_PASSWORD` applies to | `admin` |
+| `ADMIN_PASSWORD` | The admin password, at least 12 characters. Without it admin sign-in is switched off; the rest of the site works | (secret) |
+| `ADMIN_ID` | Optional. The ID the admin signs in with | `admin` |
 
-Passwords are stored as salted PBKDF2-HMAC-SHA256 hashes. On startup the app widens the password columns if needed and hashes any password still stored in plaintext (for example the seed rows in `database.sql`), so the seed file can stay readable.
+Institute and student passwords are stored as salted PBKDF2-HMAC-SHA256 hashes. On startup the app widens the password columns if needed and hashes any password still stored in plaintext (for example the seed rows in `database.sql`), so the seed file can stay readable.
 
 ### Logging
 
@@ -116,7 +116,7 @@ Deploy `target/TrainingInstitute.war` to Tomcat 11, or build the Docker image:
 
 ```bash
 docker build -t academia-nexus .
-docker run -p 8080:8080 -e DB_URL=... -e DB_USER=... -e DB_PASS=... academia-nexus
+docker run -p 8080:8080 -e DB_URL=... -e DB_USER=... -e DB_PASS=... -e ADMIN_PASSWORD=... academia-nexus
 ```
 
 Built as part of NTT Data case study project.
