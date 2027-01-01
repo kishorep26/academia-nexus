@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="com.nttdatacasestudy.security.AdminAccess" %>
+<%@ page import="com.nttdatacasestudy.web.Html" %>
     <!DOCTYPE html>
     <html lang="en">
 
@@ -247,7 +248,7 @@
                             </button>
                         </form>
                         <% } else { %>
-                        <div class="alert alert-warning" role="status"><%= AdminAccess.OFF_MESSAGE %>.</div>
+                        <div class="alert alert-warning" role="status"><%= Html.escape(AdminAccess.OFF_MESSAGE) %>.</div>
                         <% } %>
 
                         <div class="back-home">
