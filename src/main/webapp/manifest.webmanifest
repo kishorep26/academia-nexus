@@ -1,0 +1,15 @@
+{
+  "name": "Academia Nexus",
+  "short_name": "Academia Nexus",
+  "description": "A demo of a training institute management system, written in Java.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#DCE6DD",
+  "theme_color": "#1e40af",
+  "icons": [
+    { "src": "/icon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ]
+}

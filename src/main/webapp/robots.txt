@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://academia-nexus-8u6b.onrender.com/sitemap.xml
