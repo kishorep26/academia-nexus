@@ -3,12 +3,14 @@
 <%@page import="com.nttdatacasestudy.dao.AdmissionRequestDAO"%>
 <%@page import="com.nttdatacasestudy.dao.CourseDAO"%>
 <%@page import="com.nttdatacasestudy.daoimpl.CourseDAOImpl"%>
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="ISO-8859-1">
+<%@ include file="/WEB-INF/head.jspf" %>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
 <title>Send Request</title>
 </head>
 <body>

@@ -1,13 +1,16 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
+<%@page import="com.nttdatacasestudy.web.Html"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
 <%@page import="com.nttdatacasestudy.dto.RequestNResponse"%>
 <%@page import="com.nttdatacasestudy.dao.AdmissionRequestDAO"%>  
 <%@page import="com.nttdatacasestudy.daoimpl.AdmissionRequestDAOImpl"%>
 <%@page import="java.util.List"%>    
     
 <!DOCTYPE html>
-<html>
+<html lang="en">
 	<head>
+<meta charset="UTF-8">
+<%@ include file="/WEB-INF/head.jspf" %>
 	<title>Send Response</title>
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 			  <meta name="viewport" content="width=device-width, initial-scale=1">        
@@ -65,28 +68,28 @@
                             {
                     %>
                     <tr>
-                        <td><%=i.getRequestID()%></td>
-                        <td><%=i.getUserID()%></td>
-                        <td><%=i.getStudentName()%></td>
-                        <td><%=i.getInstituteID()%></td>
-                        <td><%=i.getInstituteName()%></td>
-                        <td><%=i.getCourseID()%></td>
-                        <td><%=i.getCourseName()%></td>
-                        <td><%=i.getSeats()%></td>
-                        <td><%=i.isStatus()%></td>
+                        <td><%=Html.escape(i.getRequestID())%></td>
+                        <td><%=Html.escape(i.getUserID())%></td>
+                        <td><%=Html.escape(i.getStudentName())%></td>
+                        <td><%=Html.escape(i.getInstituteID())%></td>
+                        <td><%=Html.escape(i.getInstituteName())%></td>
+                        <td><%=Html.escape(i.getCourseID())%></td>
+                        <td><%=Html.escape(i.getCourseName())%></td>
+                        <td><%=Html.escape(i.getSeats())%></td>
+                        <td><%=Html.escape(i.isStatus())%></td>
                         <%
                         	if(!i.isStatus())
                         	{
                         %>
                         <td>
                         <form action="Request_Accept.jsp" method="post">
-                        <input type="hidden" name="userid" value="<%=i.getUserID() %>"/>
+                        <input type="hidden" name="userid" value="<%=Html.escape(i.getUserID())%>"/>
                         <button class = "btn btn-success" type="submit" value="true" name="true" id="true"><i class="fa fa-plus" aria-hidden="true"></i>Accept</button>
                         </form>
                         </td>
                         <td>
                         <form action="Request_Reject.jsp" method="post">
-                        <input type="hidden" name="userid" value="<%=i.getUserID() %>"/>
+                        <input type="hidden" name="userid" value="<%=Html.escape(i.getUserID())%>"/>
                         <button class = "btn btn-danger" type="submit" value="true" name="false" id="false"><i class="fa fa-minus" aria-hidden="true"></i>Reject</button>
                         </form>
                         </td>

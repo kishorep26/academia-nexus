@@ -1,12 +1,12 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1" %>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
     <!DOCTYPE html>
     <html lang="en">
 
     <head>
+<%@ include file="/WEB-INF/head.jspf" %>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Admin Dashboard - Academia Nexus</title>
-        <link rel="shortcut icon" href="https://cdn-icons-png.flaticon.com/128/2997/2997295.png">
 
         <!-- Google Fonts -->
         <link

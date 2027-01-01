@@ -1,13 +1,15 @@
+<%@page import="com.nttdatacasestudy.web.Html"%>
 <%@page import="com.nttdatacasestudy.dto.DisplayFeedback"%>
 <%@page import="com.nttdatacasestudy.daoimpl.FeedbackDAOImpl"%>
 <%@page import="com.nttdatacasestudy.dao.FeedbackDAO"%>
 <%@page import="java.util.List"%>
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="ISO-8859-1">
+<%@ include file="/WEB-INF/head.jspf" %>
+<meta charset="UTF-8">
 <title>View Institute Feedbacks</title>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 			  <meta name="viewport" content="width=device-width, initial-scale=1">        
@@ -53,11 +55,11 @@
             		
                   %>
                 <tr>
-                	<td><%=f.getFeedbackID()%></td>
-                	<td><%=f.getInstituteID()%></td>
-                	<td><%=f.getInstituteName()%></td>
-                	<td><%=f.getDescription()%></td>
-                	<td><%=f.getFeedbackDate()%></td>
+                	<td><%=Html.escape(f.getFeedbackID())%></td>
+                	<td><%=Html.escape(f.getInstituteID())%></td>
+                	<td><%=Html.escape(f.getInstituteName())%></td>
+                	<td><%=Html.escape(f.getDescription())%></td>
+                	<td><%=Html.escape(f.getFeedbackDate())%></td>
                 	<%
                 }
             }

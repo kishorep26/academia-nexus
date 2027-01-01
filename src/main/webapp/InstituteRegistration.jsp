@@ -1,12 +1,28 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1" %>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
     <!DOCTYPE html>
     <html lang="en">
 
     <head>
+<%@ include file="/WEB-INF/head.jspf" %>
+<meta name="description" content="Register a sample institute in the Academia Nexus demo. Do not enter real details.">
+<meta name="author" content="Kishore Prashanth">
+<link rel="canonical" href="https://academia-nexus-8u6b.onrender.com/InstituteRegistration.jsp">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Academia Nexus">
+<meta property="og:title" content="Institute registration, Academia Nexus">
+<meta property="og:description" content="Register a sample institute in the Academia Nexus demo. Do not enter real details.">
+<meta property="og:url" content="https://academia-nexus-8u6b.onrender.com/InstituteRegistration.jsp">
+<meta property="og:image" content="https://academia-nexus-8u6b.onrender.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Academia Nexus. A demo of a training institute management system, written in Java.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Institute registration, Academia Nexus">
+<meta name="twitter:description" content="Register a sample institute in the Academia Nexus demo. Do not enter real details.">
+<meta name="twitter:image" content="https://academia-nexus-8u6b.onrender.com/og.png">
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Institute Registration - Academia Nexus</title>
-        <link rel="shortcut icon" href="https://cdn-icons-png.flaticon.com/128/2997/2997295.png">
+        <title>Institute registration, Academia Nexus</title>
 
         <!-- Google Fonts -->
         <link
@@ -162,7 +178,7 @@
             <div class="registration-header">
                 <i class="fas fa-building fa-3x mb-3"></i>
                 <h1>Institute Registration</h1>
-                <p>Partner with Academia Nexus to offer quality education</p>
+                <p>This is a demo. Use made-up details and a password you use nowhere else.</p>
             </div>
 
             <div class="registration-form">

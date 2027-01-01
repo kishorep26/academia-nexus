@@ -1,13 +1,16 @@
+<%@page import="com.nttdatacasestudy.web.Html"%>
 <%@page import="com.nttdatacasestudy.dao.StudentDAO"%>
 <%@page import="java.util.List"%>
 <%@page import="com.nttdatacasestudy.daoimpl.StudentDAOImpl"%>
 <%@page import="com.nttdatacasestudy.dto.Student"%>
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="ISO-8859-1">
+<%@ include file="/WEB-INF/head.jspf" %>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
 <title>Update Student </title>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto|Varela+Round">
         <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
@@ -94,35 +97,35 @@
             <table class="table table-sm table-striped table-hover table-bordered center" style="width:50%">
                 <tr>
                     <td style="width:40%">User ID </td>
-                    <td><%=s.getUserID() %> </td>
+                    <td><%=Html.escape(s.getUserID())%> </td>
                 </tr>
                 <tr>
                     <td>Email ID </td>
-                    <td><%=s.getEmailID()%></td>
+                    <td><%=Html.escape(s.getEmailID())%></td>
                 </tr>
                 <tr>
                     <td>Name </td>
-                    <td> <%=s.getStudentName()%></td>
+                    <td> <%=Html.escape(s.getStudentName())%></td>
                 </tr>
                 <tr>
                     <td>Qualification </td>
-                    <td><%=s.getQualification()%></td>
+                    <td><%=Html.escape(s.getQualification())%></td>
                 </tr>
                 
                 <tr>
                     <td>Number </td>
-                    <td><%=s.getNumber()%></td>
+                    <td><%=Html.escape(s.getNumber())%></td>
                 </tr>
                 <tr>
                     <td>Address </td>
-                    <td><%=s.getAddress()%></td>
+                    <td><%=Html.escape(s.getAddress())%></td>
                 </tr>
              </table>
              <table class="table table-sm table-striped table-hover table-bordered center" style="width:50%;">
              	<tr>
                 	<td>Action</td>
                 	<td style="text-align:center;">
-                		<button id="myBtn" class="btn btn-danger" onclick="openMyDialog('<%=s.getUserID()%>')">Update</button>
+                		<button id="myBtn" class="btn btn-danger" onclick="openMyDialog()">Update</button>
                 	</td>
                 </tr>
              </table>
@@ -147,19 +150,19 @@
         <tr>
             <td>
             	<label class="control-label" for="email">Enter Student Email</label> 
-                <input type="text" class="form-control" id="email" name="email" value="<%=s.getEmailID()%>"/>
+                <input type="text" class="form-control" id="email" name="email" value="<%=Html.escape(s.getEmailID())%>"/>
             </td>
         </tr>
         <tr>
             <td>
             	<label class="control-label" for="studentname">Enter Student Name</label> 
-                <input type="text" class="form-control" id="studentname" name="studentname" value="<%=s.getStudentName()%>"/>
+                <input type="text" class="form-control" id="studentname" name="studentname" value="<%=Html.escape(s.getStudentName())%>"/>
             </td>
         </tr>
         <tr>
             <td>
             	<label class="control-label" for="qualification">Enter Student Qualification</label> 
-                <input type="text" class="form-control" id="qualification" name="qualification" value="<%=s.getQualification()%>"/>
+                <input type="text" class="form-control" id="qualification" name="qualification" value="<%=Html.escape(s.getQualification())%>"/>
             </td>
         </tr>
         
@@ -172,13 +175,13 @@
         <tr>
             <td>
             	<label class="control-label" for="number">Enter Contact Number </label> 
-                <input type="text" class="form-control" id="number" name="number" value="<%=s.getNumber()%>"/>
+                <input type="text" class="form-control" id="number" name="number" value="<%=Html.escape(s.getNumber())%>"/>
             </td>
         </tr>
         <tr>
             <td>
             	<label class="control-label" for="studentaddress">Enter Student Address</label> 
-                <input type="text" class="form-control" id="studentaddress" name="studentaddress" value="<%=s.getAddress()%>"/>
+                <input type="text" class="form-control" id="studentaddress" name="studentaddress" value="<%=Html.escape(s.getAddress())%>"/>
             </td>
         </tr>
         <tr>

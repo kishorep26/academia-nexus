@@ -1,15 +1,18 @@
+<%@page import="com.nttdatacasestudy.web.Html"%>
 <%@page import="java.time.temporal.ChronoUnit"%>
 <%@page import="java.time.LocalDate"%>
 <%@page import="com.nttdatacasestudy.dto.RequestNResponse"%>
 <%@page import="com.nttdatacasestudy.daoimpl.AdmissionRequestDAOImpl"%>
 <%@page import="com.nttdatacasestudy.dao.AdmissionRequestDAO"%>
 <%@page import="java.util.List"%>
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="ISO-8859-1">
+<%@ include file="/WEB-INF/head.jspf" %>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
 <title>Display Response</title>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto|Varela+Round">
         <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
@@ -65,35 +68,35 @@
             <table class="table table-sm table-striped table-hover table-bordered center" style="width:50%">
                 <tr>
                     <td style="width:40%">Request ID </td>
-                    <td><%=d.getRequestID() %> </td>
+                    <td><%=Html.escape(d.getRequestID())%> </td>
                 </tr>
                 <tr>
                     <td>Student ID </td>
-                    <td><%=d.getUserID()%></td>
+                    <td><%=Html.escape(d.getUserID())%></td>
                 </tr>
                 <tr>
                     <td>Student Name</td>
-                    <td> <%=d.getStudentName()%></td>
+                    <td> <%=Html.escape(d.getStudentName())%></td>
                 </tr>
                 <tr>
                     <td>Course ID </td>
-                    <td><%=d.getCourseID()%></td>
+                    <td><%=Html.escape(d.getCourseID())%></td>
                 </tr>
                 <tr>
                     <td>Course Name </td>
-                    <td><%=d.getCourseName()%></td>
+                    <td><%=Html.escape(d.getCourseName())%></td>
                 </tr>
                 <tr>
                     <td>Institute ID </td>
-                    <td><%=d.getInstituteID()%></td>
+                    <td><%=Html.escape(d.getInstituteID())%></td>
                 </tr>
                 <tr>
                     <td>Institute Name </td>
-                    <td><%=d.getInstituteName()%></td>
+                    <td><%=Html.escape(d.getInstituteName())%></td>
                 </tr>
                 <tr>
                 	<td>Request Date</td>
-                	<td><%=d.getRequestDate()%></td>
+                	<td><%=Html.escape(d.getRequestDate())%></td>
                 </tr>
                 <tr>
                 <%	LocalDate currentDate = LocalDate.now();
@@ -110,7 +113,7 @@
                 <tr>
 	                <td colspan="2" style="text-align:center;">
 	                	<form action="ResponseDisplay.jsp" method="POST">
-		             		<input type="hidden" name="userid" value="<%=d.getUserID()%>"/>
+		             		<input type="hidden" name="userid" value="<%=Html.escape(d.getUserID())%>"/>
 		                  	<button id="myBtn" class="btn btn-danger">
 		                  		Check Status
 		                  	</button>   	

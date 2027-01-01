@@ -1,13 +1,16 @@
+<%@page import="com.nttdatacasestudy.web.Html"%>
 <%@page import="com.nttdatacasestudy.dto.RequestNResponse"%>
 <%@page import="java.util.List"%>
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
     <%@page import="com.nttdatacasestudy.dao.AdmissionRequestDAO"%>  
 <%@page import="com.nttdatacasestudy.daoimpl.AdmissionRequestDAOImpl"%>    
     
 <!DOCTYPE html>
-<html>
+<html lang="en">
 	<head>
+<meta charset="UTF-8">
+<%@ include file="/WEB-INF/head.jspf" %>
 	<title>View Requests</title>
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 			  <meta name="viewport" content="width=device-width, initial-scale=1">        
@@ -57,14 +60,14 @@
                     %>
                     <tr>
 
-                        <td><%=i.getRequestID()%></td>
-                        <td><%=i.getUserID()%></td>
-                        <td><%=i.getStudentName()%></td>
-                        <td><%=i.getInstituteID()%></td>
-                        <td><%=i.getInstituteName()%></td>
-                        <td><%=i.getCourseID()%></td>
-                        <td><%=i.getCourseName()%></td>
-                        <td><%=i.getSeats()%></td>
+                        <td><%=Html.escape(i.getRequestID())%></td>
+                        <td><%=Html.escape(i.getUserID())%></td>
+                        <td><%=Html.escape(i.getStudentName())%></td>
+                        <td><%=Html.escape(i.getInstituteID())%></td>
+                        <td><%=Html.escape(i.getInstituteName())%></td>
+                        <td><%=Html.escape(i.getCourseID())%></td>
+                        <td><%=Html.escape(i.getCourseName())%></td>
+                        <td><%=Html.escape(i.getSeats())%></td>
                         <%}
                             }%>
                             </tbody>

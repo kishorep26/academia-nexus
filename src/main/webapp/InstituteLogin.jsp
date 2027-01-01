@@ -1,12 +1,28 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1" %>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
     <!DOCTYPE html>
     <html lang="en">
 
     <head>
+<%@ include file="/WEB-INF/head.jspf" %>
+<meta name="description" content="Sign in as an institute to manage courses, faculty and admission requests in the Academia Nexus demo.">
+<meta name="author" content="Kishore Prashanth">
+<link rel="canonical" href="https://academia-nexus-8u6b.onrender.com/InstituteLogin.jsp">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Academia Nexus">
+<meta property="og:title" content="Institute sign-in, Academia Nexus">
+<meta property="og:description" content="Sign in as an institute to manage courses, faculty and admission requests in the Academia Nexus demo.">
+<meta property="og:url" content="https://academia-nexus-8u6b.onrender.com/InstituteLogin.jsp">
+<meta property="og:image" content="https://academia-nexus-8u6b.onrender.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Academia Nexus. A demo of a training institute management system, written in Java.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Institute sign-in, Academia Nexus">
+<meta name="twitter:description" content="Sign in as an institute to manage courses, faculty and admission requests in the Academia Nexus demo.">
+<meta name="twitter:image" content="https://academia-nexus-8u6b.onrender.com/og.png">
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Institute Login - Academia Nexus</title>
-        <link rel="shortcut icon" href="https://cdn-icons-png.flaticon.com/128/2997/2997295.png">
+        <title>Institute sign-in, Academia Nexus</title>
 
         <!-- Google Fonts -->
         <link
@@ -196,7 +212,7 @@
                 <div class="col-lg-5">
                     <div class="login-image">
                         <h2>Institute Portal</h2>
-                        <p>Manage your institution's courses, faculty, and student admissions efficiently.</p>
+                        <p>Manage courses, faculty and admission requests.</p>
                         <div class="mt-4">
                             <i class="fas fa-check-circle me-2"></i> Manage Course Offerings<br>
                             <i class="fas fa-check-circle me-2"></i> Add & Update Faculty<br>

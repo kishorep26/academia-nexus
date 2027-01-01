@@ -1,4 +1,4 @@
-# Training Institute Management System
+# Academia Nexus: Training Institute Management System
 
 A Java web application for training institutes. Admins, institutes and students each sign in to their own area to manage courses and faculty, send and decide admission requests, and leave feedback. It is a Jakarta Servlet and JSP application on Tomcat that talks to a MySQL-compatible database over JDBC.
 

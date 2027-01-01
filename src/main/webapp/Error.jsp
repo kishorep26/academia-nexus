@@ -1,10 +1,13 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1" isErrorPage="true" %>
+<%@page import="com.nttdatacasestudy.web.Html"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" isErrorPage="true" %>
     <!DOCTYPE html>
-    <html>
+    <html lang="en">
 
     <head>
-        <meta charset="ISO-8859-1">
-        <title>Something Went Wrong</title>
+<%@ include file="/WEB-INF/head.jspf" %>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta charset="UTF-8">
+        <title>Something went wrong, Academia Nexus</title>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css">
         <style>
             body {
@@ -49,31 +52,16 @@
                 text-decoration: none;
             }
 
-            .technical-details {
-                margin-top: 30px;
-                text-align: left;
-                background: #eee;
-                padding: 15px;
-                border-radius: 5px;
-                font-family: monospace;
-                font-size: 0.9rem;
-                overflow-x: auto;
-                display: none;
-                /* Hidden by default, mostly for dev. Could toggle. */
-            }
         </style>
     </head>
 
     <body>
 
         <div class="error-container">
-            <h1>Oops!</h1>
-            <h3>Something went wrong.</h3>
-            <br>
-            <p>We encountered an unexpected error while processing your request. <br> Please check your connection or
-                try again later.</p>
+            <h1>Something went wrong</h1>
+            <p>The page could not finish your request. Try again in a minute.</p>
 
-            <a href="index.jsp" class="btn-home">Go Back Home</a>
+            <a href="<%=Html.escape(request.getContextPath())%>/" class="btn-home">Home page</a>
 
         </div>
 

@@ -1,12 +1,28 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1" %>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
     <!DOCTYPE html>
     <html lang="en">
 
     <head>
+<%@ include file="/WEB-INF/head.jspf" %>
+<meta name="description" content="Sign in as the administrator of the Academia Nexus demo.">
+<meta name="author" content="Kishore Prashanth">
+<link rel="canonical" href="https://academia-nexus-8u6b.onrender.com/AdminLogin.jsp">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Academia Nexus">
+<meta property="og:title" content="Admin sign-in, Academia Nexus">
+<meta property="og:description" content="Sign in as the administrator of the Academia Nexus demo.">
+<meta property="og:url" content="https://academia-nexus-8u6b.onrender.com/AdminLogin.jsp">
+<meta property="og:image" content="https://academia-nexus-8u6b.onrender.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Academia Nexus. A demo of a training institute management system, written in Java.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Admin sign-in, Academia Nexus">
+<meta name="twitter:description" content="Sign in as the administrator of the Academia Nexus demo.">
+<meta name="twitter:image" content="https://academia-nexus-8u6b.onrender.com/og.png">
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Admin Login - Academia Nexus</title>
-        <link rel="shortcut icon" href="https://cdn-icons-png.flaticon.com/128/2997/2997295.png">
+        <title>Admin sign-in, Academia Nexus</title>
 
         <!-- Google Fonts -->
         <link
@@ -192,7 +208,7 @@
                     <div class="login-image">
                         <span class="admin-badge"><i class="fas fa-shield-alt me-2"></i>Admin Access</span>
                         <h2>System Administration</h2>
-                        <p>Manage the entire university system with comprehensive administrative controls.</p>
+                        <p>See all institutes, students and feedback.</p>
                         <div class="mt-4">
                             <i class="fas fa-check-circle me-2"></i> Manage All Institutes<br>
                             <i class="fas fa-check-circle me-2"></i> Oversee Student Records<br>

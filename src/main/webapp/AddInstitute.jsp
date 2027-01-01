@@ -1,14 +1,15 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
     
      <%@page import = "com.nttdatacasestudy.dto.Institute" %>
      <%@page import = "com.nttdatacasestudy.dao.InstituteDAO" %>
      <%@page import = "com.nttdatacasestudy.daoimpl.InstituteDAOImpl" %>
      
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="ISO-8859-1">
+<%@ include file="/WEB-INF/head.jspf" %>
+<meta charset="UTF-8">
 <title>Add Institute</title>
 <meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">

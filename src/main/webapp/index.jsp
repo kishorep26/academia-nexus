@@ -1,12 +1,28 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1" %>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
   <!DOCTYPE html>
   <html lang="en">
 
   <head>
+<%@ include file="/WEB-INF/head.jspf" %>
+<meta name="description" content="A demo of a training institute management system in Java. Admins, institutes and students each sign in to manage courses, faculty, admission requests and feedback.">
+<meta name="author" content="Kishore Prashanth">
+<link rel="canonical" href="https://academia-nexus-8u6b.onrender.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Academia Nexus">
+<meta property="og:title" content="Academia Nexus: Training Institute Management System">
+<meta property="og:description" content="A demo of a training institute management system in Java. Admins, institutes and students each sign in to manage courses, faculty, admission requests and feedback.">
+<meta property="og:url" content="https://academia-nexus-8u6b.onrender.com/">
+<meta property="og:image" content="https://academia-nexus-8u6b.onrender.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Academia Nexus. A demo of a training institute management system, written in Java.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Academia Nexus: Training Institute Management System">
+<meta name="twitter:description" content="A demo of a training institute management system in Java. Admins, institutes and students each sign in to manage courses, faculty, admission requests and feedback.">
+<meta name="twitter:image" content="https://academia-nexus-8u6b.onrender.com/og.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Academia Nexus - Excellence in Education</title>
-    <link rel="shortcut icon" href="https://cdn-icons-png.flaticon.com/128/2997/2997295.png" type="image/x-icon">
+    <title>Academia Nexus: Training Institute Management System</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -146,28 +162,6 @@
         opacity: 0.95;
       }
 
-      .hero-stats {
-        display: flex;
-        gap: 3rem;
-        margin-top: 3rem;
-        flex-wrap: wrap;
-      }
-
-      .stat-item {
-        text-align: center;
-      }
-
-      .stat-number {
-        font-size: 2.5rem;
-        font-weight: 800;
-        color: var(--accent-color);
-      }
-
-      .stat-label {
-        font-size: 0.9rem;
-        opacity: 0.9;
-      }
-
       /* Features Section */
       .features-section {
         padding: 80px 0;
@@ -224,54 +218,6 @@
       .feature-description {
         color: var(--text-light);
         line-height: 1.7;
-      }
-
-      /* Testimonials Section */
-      .testimonials-section {
-        padding: 80px 0;
-        background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-blue) 100%);
-        color: white;
-      }
-
-      .testimonial-card {
-        background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(10px);
-        border-radius: 20px;
-        padding: 2.5rem;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        height: 100%;
-      }
-
-      .testimonial-text {
-        font-size: 1.1rem;
-        font-style: italic;
-        margin-bottom: 1.5rem;
-        line-height: 1.8;
-      }
-
-      .testimonial-author {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-      }
-
-      .author-image {
-        width: 60px;
-        height: 60px;
-        border-radius: 50%;
-        border: 3px solid white;
-        object-fit: cover;
-      }
-
-      .author-info h5 {
-        margin: 0;
-        font-size: 1.1rem;
-      }
-
-      .author-info p {
-        margin: 0;
-        opacity: 0.8;
-        font-size: 0.9rem;
       }
 
       /* Login Section */
@@ -363,33 +309,6 @@
         transform: translateY(-2px);
       }
 
-      .social-icons {
-        display: flex;
-        gap: 1.5rem;
-        justify-content: center;
-        margin-bottom: 2rem;
-      }
-
-      .social-icon {
-        width: 50px;
-        height: 50px;
-        background: rgba(255, 255, 255, 0.1);
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: white;
-        font-size: 1.3rem;
-        transition: all 0.3s ease;
-        text-decoration: none;
-      }
-
-      .social-icon:hover {
-        background: var(--accent-color);
-        transform: translateY(-5px);
-        color: white;
-      }
-
       .copyright {
         text-align: center;
         opacity: 0.7;
@@ -406,10 +325,6 @@
           font-size: 1.2rem;
         }
 
-        .hero-stats {
-          gap: 1.5rem;
-        }
-
         .section-title {
           font-size: 2rem;
         }
@@ -421,11 +336,10 @@
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
       <div class="container">
-        <a class="navbar-brand" href="#">
+        <a class="navbar-brand" href="/">
           <i class="fas fa-graduation-cap"></i>
           <div>
             Academia Nexus
-            <div style="font-size: 0.6rem; opacity: 0.9; font-style: italic; font-weight: 400;">Lux et Veritas</div>
           </div>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -434,16 +348,13 @@
         <div class="collapse navbar-collapse" id="navbarNav">
           <ul class="navbar-nav ms-auto">
             <li class="nav-item">
-              <a class="nav-link" href="#features">Programs</a>
+              <a class="nav-link" href="#features">What it does</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="#testimonials">Student Life</a>
+              <a class="nav-link" href="#login">Sign in</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="#login">Portal</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#footer">Contact</a>
+              <a class="nav-link" href="https://github.com/kishorep26/academia-nexus">Source code</a>
             </li>
           </ul>
         </div>
@@ -455,33 +366,11 @@
       <div class="container">
         <div class="row align-items-center">
           <div class="col-lg-8 hero-content">
-            <div class="latin-motto" style="font-size: 1rem; opacity: 0.9; margin-bottom: 1rem; font-style: italic;">
-              <i class="fas fa-quote-left me-2"></i>Veritas et Scientia<i class="fas fa-quote-right ms-2"></i>
-            </div>
-            <h1 class="hero-title">Shape Your Future with Excellence</h1>
-            <p class="hero-subtitle">Join a community of learners, innovators, and leaders. Experience world-class
-              education that transforms lives.</p>
-            <p style="font-size: 0.95rem; opacity: 0.85; font-style: italic;">Per Aspera Ad Astra - Through Hardships to
-              the Stars</p>
-
-            <div class="hero-stats">
-              <div class="stat-item">
-                <div class="stat-number">12+</div>
-                <div class="stat-label">Partner Institutes</div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-number">50+</div>
-                <div class="stat-label">Programs Offered</div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-number">1000+</div>
-                <div class="stat-label">Students Enrolled</div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-number">95%</div>
-                <div class="stat-label">Placement Rate</div>
-              </div>
-            </div>
+            <h1 class="hero-title">Training institute management</h1>
+            <p class="hero-subtitle">A web application in which admins, institutes and students each sign in to their own
+              area to manage courses and faculty, send and decide admission requests, and leave feedback.</p>
+            <p><strong>This is a demo project.</strong> There is no real institute behind it. You can register with made-up
+              details; please do not enter real personal information.</p>
           </div>
         </div>
       </div>
@@ -490,124 +379,37 @@
     <!-- Features Section -->
     <section class="features-section" id="features">
       <div class="container">
-        <h2 class="section-title">Why Choose Academia Nexus?</h2>
-        <p class="section-subtitle">Discover the advantages that set us apart in higher education</p>
+        <h2 class="section-title">What each role can do</h2>
+        <p class="section-subtitle">Three kinds of account, each limited to its own pages</p>
 
         <div class="row g-4">
           <div class="col-lg-4 col-md-6">
             <div class="feature-card">
               <div class="feature-icon">
-                <i class="fas fa-book-open"></i>
+                <i class="fas fa-user-shield"></i>
               </div>
-              <h3 class="feature-title">Comprehensive Programs</h3>
-              <p class="feature-description">Access a wide range of courses across multiple disciplines, designed by
-                industry experts and academic leaders.</p>
+              <h3 class="feature-title">Admin</h3>
+              <p class="feature-description">See all institutes, students and feedback, and delete an institute.</p>
             </div>
           </div>
 
           <div class="col-lg-4 col-md-6">
             <div class="feature-card">
               <div class="feature-icon">
-                <i class="fas fa-users"></i>
+                <i class="fas fa-building"></i>
               </div>
-              <h3 class="feature-title">Expert Faculty</h3>
-              <p class="feature-description">Learn from experienced professors and industry professionals dedicated to
-                your academic success.</p>
+              <h3 class="feature-title">Institute</h3>
+              <p class="feature-description">Add courses and faculty, see students, and accept or reject admission requests.</p>
             </div>
           </div>
 
           <div class="col-lg-4 col-md-6">
             <div class="feature-card">
               <div class="feature-icon">
-                <i class="fas fa-laptop-code"></i>
+                <i class="fas fa-user-graduate"></i>
               </div>
-              <h3 class="feature-title">Modern Facilities</h3>
-              <p class="feature-description">State-of-the-art labs, libraries, and digital resources to enhance your
-                learning experience.</p>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6">
-            <div class="feature-card">
-              <div class="feature-icon">
-                <i class="fas fa-certificate"></i>
-              </div>
-              <h3 class="feature-title">Industry Recognition</h3>
-              <p class="feature-description">Earn certifications and degrees recognized by top employers worldwide.</p>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6">
-            <div class="feature-card">
-              <div class="feature-icon">
-                <i class="fas fa-briefcase"></i>
-              </div>
-              <h3 class="feature-title">Career Support</h3>
-              <p class="feature-description">Dedicated placement cell with strong industry connections to launch your
-                career.</p>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6">
-            <div class="feature-card">
-              <div class="feature-icon">
-                <i class="fas fa-comments"></i>
-              </div>
-              <h3 class="feature-title">Student Feedback</h3>
-              <p class="feature-description">Your voice matters. Share feedback and help us continuously improve our
-                programs.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Testimonials Section -->
-    <section class="testimonials-section" id="testimonials">
-      <div class="container">
-        <h2 class="section-title">Student Success Stories</h2>
-        <p class="section-subtitle">Hear from our accomplished students and alumni</p>
-
-        <div class="row g-4">
-          <div class="col-lg-4 col-md-6">
-            <div class="testimonial-card">
-              <p class="testimonial-text">"The trainer's in-depth knowledge about the concepts is rare and highly
-                appreciated. This program transformed my career!"</p>
-              <div class="testimonial-author">
-                <img src="images/prathiksha.jpeg" alt="Sample Student 2" class="author-image">
-                <div class="author-info">
-                  <h5>Sample Student 2</h5>
-                  <p>Computer Science, 2021</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6">
-            <div class="testimonial-card">
-              <p class="testimonial-text">"The website is easy to access and user-friendly. Registration and course
-                selection was seamless!"</p>
-              <div class="testimonial-author">
-                <img src="images/prashwitha.jpeg" alt="Sample Student 4" class="author-image">
-                <div class="author-info">
-                  <h5>Sample Student 4</h5>
-                  <p>Information Science, 2021</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6">
-            <div class="testimonial-card">
-              <p class="testimonial-text">"Overall it was a great experience and lifetime memory. The faculty and
-                placement support were exceptional!"</p>
-              <div class="testimonial-author">
-                <img src="images/kishore.jpg" alt="Kishore" class="author-image">
-                <div class="author-info">
-                  <h5>Kishore Prashanth</h5>
-                  <p>Computer Science, 2021</p>
-                </div>
-              </div>
+              <h3 class="feature-title">Student</h3>
+              <p class="feature-description">Register, send an admission request for a course, see the decision, and leave feedback.</p>
             </div>
           </div>
         </div>
@@ -617,8 +419,8 @@
     <!-- Login Section -->
     <section class="login-section" id="login">
       <div class="container">
-        <h2 class="section-title">Access Your Portal</h2>
-        <p class="section-subtitle">Select your role to get started</p>
+        <h2 class="section-title">Sign in</h2>
+        <p class="section-subtitle">Choose a role. Institutes and students can also register.</p>
 
         <div class="row g-4 justify-content-center">
           <div class="col-lg-4 col-md-6">
@@ -627,7 +429,7 @@
                 <i class="fas fa-user-shield"></i>
               </div>
               <h3 class="login-title">Admin</h3>
-              <p class="login-description">Manage institutes, courses, and oversee all operations</p>
+              <p class="login-description">See institutes, students and feedback</p>
               <a href="AdminLogin.jsp" style="text-decoration: none;">
                 <button class="login-btn">Admin Login</button>
               </a>
@@ -653,7 +455,7 @@
                 <i class="fas fa-user-graduate"></i>
               </div>
               <h3 class="login-title">Student</h3>
-              <p class="login-description">Register, browse courses, and track your progress</p>
+              <p class="login-description">Request admission and see the decision</p>
               <a href="StudentLogin.jsp" style="text-decoration: none;">
                 <button class="login-btn">Student Portal</button>
               </a>
@@ -667,33 +469,13 @@
     <footer class="footer" id="footer">
       <div class="container">
         <div class="footer-links">
-          <a href="#" class="footer-link">About Us</a>
-          <a href="#" class="footer-link">Programs</a>
-          <a href="#" class="footer-link">Admissions</a>
-          <a href="#" class="footer-link">Campus Life</a>
-          <a href="#" class="footer-link">Contact</a>
-        </div>
-
-        <div class="social-icons">
-          <a href="https://www.facebook.com/" class="social-icon" target="_blank">
-            <i class="fab fa-facebook-f"></i>
-          </a>
-          <a href="https://twitter.com/" class="social-icon" target="_blank">
-            <i class="fab fa-twitter"></i>
-          </a>
-          <a href="https://www.instagram.com/" class="social-icon" target="_blank">
-            <i class="fab fa-instagram"></i>
-          </a>
-          <a href="https://www.linkedin.com/" class="social-icon" target="_blank">
-            <i class="fab fa-linkedin-in"></i>
-          </a>
-          <a href="mailto:info@academianexus.edu" class="social-icon">
-            <i class="fas fa-envelope"></i>
-          </a>
+          <a href="https://github.com/kishorep26/academia-nexus" class="footer-link">Source code</a>
+          <a href="https://github.com/kishorep26/academia-nexus/blob/main/LICENSE" class="footer-link">MIT licence</a>
+          <a href="https://kishore-prashanth.vercel.app/" class="footer-link">Portfolio</a>
         </div>
 
         <div class="copyright">
-          <p>&copy; 2025 Academia Nexus. All rights reserved. | Excellence in Education</p>
+          <p>Academia Nexus, a demo project made by Kishore Prashanth.</p>
         </div>
       </div>
     </footer>

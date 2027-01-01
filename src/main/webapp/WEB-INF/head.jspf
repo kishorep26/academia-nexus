@@ -1,0 +1,6 @@
+<%@ page pageEncoding="UTF-8" %><%-- Icons and colours for every page. Include it first inside <head>. --%>
+<link rel="icon" href="<%=request.getContextPath()%>/favicon.ico" sizes="48x48">
+<link rel="icon" href="<%=request.getContextPath()%>/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="<%=request.getContextPath()%>/apple-touch-icon.png">
+<link rel="manifest" href="<%=request.getContextPath()%>/manifest.webmanifest">
+<meta name="theme-color" content="#1e40af">

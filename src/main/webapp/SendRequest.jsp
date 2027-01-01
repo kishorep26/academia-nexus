@@ -1,3 +1,4 @@
+<%@page import="com.nttdatacasestudy.web.Html"%>
 <%@page import="com.nttdatacasestudy.dto.DisplayCourse"%>
 <%@page import="java.util.List"%>
 <%@page import="com.nttdatacasestudy.dao.CourseDAO"%>
@@ -5,8 +6,10 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 	<head>
+<meta charset="UTF-8">
+<%@ include file="/WEB-INF/head.jspf" %>
 	<title>Send Request</title>
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 			  <meta name="viewport" content="width=device-width, initial-scale=1">        
@@ -56,14 +59,14 @@
                             {
                     %>
                     <tr>
-                    	<td><%=i.getCourseID()%></td>
-                        <td><%=i.getCourseName()%></td>
-						<td><%=i.getInstituteID()%></td>
-                        <td><%=i.getInstituteName()%></td>
+                    	<td><%=Html.escape(i.getCourseID())%></td>
+                        <td><%=Html.escape(i.getCourseName())%></td>
+						<td><%=Html.escape(i.getInstituteID())%></td>
+                        <td><%=Html.escape(i.getInstituteName())%></td>
 						<td>
                             <form action="RequestSent.jsp" method="post">
-                            <input type="hidden" name="courseid" value="<%=i.getCourseID()%>"/>
-                            <input type="hidden" name="instituteid" value="<%=i.getInstituteID()%>"/>
+                            <input type="hidden" name="courseid" value="<%=Html.escape(i.getCourseID())%>"/>
+                            <input type="hidden" name="instituteid" value="<%=Html.escape(i.getInstituteID())%>"/>
                             <button class = "btn btn-primary" type="submit"><i class="fa fa-plus" aria-hidden="true"></i>Send Request</button>
                             </form>
                         </td>

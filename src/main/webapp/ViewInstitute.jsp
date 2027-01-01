@@ -1,13 +1,16 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
+<%@page import="com.nttdatacasestudy.web.Html"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
 <%@page import="com.nttdatacasestudy.dto.Institute"%>
 <%@page import="java.util.List"%>
 <%@page import="com.nttdatacasestudy.dao.InstituteDAO"%>
 <%@page import="com.nttdatacasestudy.daoimpl.InstituteDAOImpl"%>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 	<head>
+<meta charset="UTF-8">
+<%@ include file="/WEB-INF/head.jspf" %>
 	<title>View Institutes</title>
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 			  <meta name="viewport" content="width=device-width, initial-scale=1">        
@@ -52,17 +55,17 @@
                     %>
                     <tr>
 
-                        <td><%=i.getInstituteID()%></td>
+                        <td><%=Html.escape(i.getInstituteID())%></td>
 
-                        <td><%=i.getInstituteName()%></td>
+                        <td><%=Html.escape(i.getInstituteName())%></td>
                         <td>
-                            <%=i.getAffiliationDate()%>
+                            <%=Html.escape(i.getAffiliationDate())%>
                         </td>
                         <td>
-                            <%=i.getAddress()%>
+                            <%=Html.escape(i.getAddress())%>
                         </td>
                         <td>
-                        	<%=i.getSeats()%>
+                        	<%=Html.escape(i.getSeats())%>
                         </td>
                         <%}
                             }%>

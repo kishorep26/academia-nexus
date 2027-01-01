@@ -1,3 +1,4 @@
+<%@page import="com.nttdatacasestudy.web.Html"%>
 <%@page import="com.nttdatacasestudy.dto.Institute"%>
 <%@page import="java.util.List"%>
 <%@page import="com.nttdatacasestudy.dao.InstituteDAO"%>
@@ -5,8 +6,10 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 	<head>
+<meta charset="UTF-8">
+<%@ include file="/WEB-INF/head.jspf" %>
 	<title>Delete Institute</title>
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 			  <meta name="viewport" content="width=device-width, initial-scale=1">        
@@ -56,14 +59,14 @@
                             {
                     %>
                     <tr>
-						<td><%=i.getInstituteID()%></td>
-                        <td><%=i.getInstituteName()%></td>
-                        <td><%=i.getAffiliationDate()%></td>
-                        <td><%=i.getAddress()%></td>
-                        <td><%=i.getSeats()%></td>
+						<td><%=Html.escape(i.getInstituteID())%></td>
+                        <td><%=Html.escape(i.getInstituteName())%></td>
+                        <td><%=Html.escape(i.getAffiliationDate())%></td>
+                        <td><%=Html.escape(i.getAddress())%></td>
+                        <td><%=Html.escape(i.getSeats())%></td>
 						<td>
                             <form action="InstituteDeleted.jsp" method="post">
-                            <input type="hidden" name="instituteid" value="<%=i.getInstituteID()%>"/>
+                            <input type="hidden" name="instituteid" value="<%=Html.escape(i.getInstituteID())%>"/>
                             <button class = "btn btn-danger" type="submit"><i class="fa fa-trash" aria-hidden="true"></i>Delete</button>
                             </form>
                         </td>

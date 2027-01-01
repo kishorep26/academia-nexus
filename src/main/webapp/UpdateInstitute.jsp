@@ -1,13 +1,16 @@
+<%@page import="com.nttdatacasestudy.web.Html"%>
 <%@page import="com.nttdatacasestudy.dao.InstituteDAO"%>
 <%@page import="java.util.List"%>
 <%@page import="com.nttdatacasestudy.daoimpl.InstituteDAOImpl"%>
 <%@page import="com.nttdatacasestudy.dto.Institute"%>
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="ISO-8859-1">
+<%@ include file="/WEB-INF/head.jspf" %>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
 <title>Update Institute </title>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto|Varela+Round">
         <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
@@ -95,26 +98,26 @@
             <table class="table table-sm table-striped table-hover table-bordered center" style="width:50%">
                 <tr>
                     <td style="width:40%">Institute ID </td>
-                    <td><%=i.getInstituteID() %> </td>
+                    <td><%=Html.escape(i.getInstituteID())%> </td>
                 </tr>
                 <tr>
                     <td>Institute Name </td>
-                    <td><%=i.getInstituteName()%></td>
+                    <td><%=Html.escape(i.getInstituteName())%></td>
                 </tr>
                 <tr>
                     <td>Address</td>
-                    <td> <%=i.getAddress()%></td>
+                    <td> <%=Html.escape(i.getAddress())%></td>
                 </tr>
                 <tr>
                     <td>Seats </td>
-                    <td><%=i.getSeats()%></td>
+                    <td><%=Html.escape(i.getSeats())%></td>
                 </tr>
              </table>
              <table class="table table-sm table-striped table-hover table-bordered center" style="width:50%;">
              	<tr>
                 	<td>Action</td>
                 	<td style="text-align:center;">
-                		<button id="myBtn" class="btn btn-danger" onclick="openMyDialog(<%=i.getInstituteID()%>)">Update</button>
+                		<button id="myBtn" class="btn btn-danger" onclick="openMyDialog(<%=Html.escape(i.getInstituteID())%>)">Update</button>
                 	</td>
                 </tr>
              </table>
@@ -135,7 +138,7 @@
         <tr>
             <td>
             	<label class="control-label" for="institutename">Enter Institute Name</label> 
-                <input type="text" class="form-control" id="institutename" name="institutename" value="<%=i.getInstituteName()%>"/>
+                <input type="text" class="form-control" id="institutename" name="institutename" value="<%=Html.escape(i.getInstituteName())%>"/>
             </td>
         </tr>
         <tr>
@@ -147,13 +150,13 @@
         <tr>
             <td>
             	<label class="control-label" for="instituteaddress">Enter Institute Address</label> 
-                <input type="text" class="form-control" id="instituteaddress" name="instituteaddress" value="<%=i.getAddress()%>"/>
+                <input type="text" class="form-control" id="instituteaddress" name="instituteaddress" value="<%=Html.escape(i.getAddress())%>"/>
             </td>
         </tr>
         <tr>
             <td>
             	<label class="control-label" for="seats">Enter Number of Seats</label> 
-                <input type="number" class="form-control" id="seats" name="seats" value="<%=i.getSeats()%>"/>
+                <input type="number" class="form-control" id="seats" name="seats" value="<%=Html.escape(i.getSeats())%>"/>
             </td>
         </tr>
         <tr>

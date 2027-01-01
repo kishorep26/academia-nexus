@@ -1,13 +1,16 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
+<%@page import="com.nttdatacasestudy.web.Html"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
 <%@page import="com.nttdatacasestudy.dao.StudentDAO"%>
 <%@page import="com.nttdatacasestudy.dto.Student"%>
 <%@page import="com.nttdatacasestudy.daoimpl.StudentDAOImpl"%>
 <%@page import="java.util.List"%>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 	<head>
+<meta charset="UTF-8">
+<%@ include file="/WEB-INF/head.jspf" %>
 	<title>View Students</title>
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 			  <meta name="viewport" content="width=device-width, initial-scale=1">        
@@ -53,12 +56,12 @@
                     %>
                   <tr>
 
-                        <td><%=s.getUserID()%></td>
-                        <td><%=s.getEmailID()%></td>
-                        <td><%=s.getStudentName()%></td>
-                        <td><%=s.getQualification()%></td>
-                        <td><%=s.getNumber()%></td>
-                        <td><%=s.getAddress()%></td>
+                        <td><%=Html.escape(s.getUserID())%></td>
+                        <td><%=Html.escape(s.getEmailID())%></td>
+                        <td><%=Html.escape(s.getStudentName())%></td>
+                        <td><%=Html.escape(s.getQualification())%></td>
+                        <td><%=Html.escape(s.getNumber())%></td>
+                        <td><%=Html.escape(s.getAddress())%></td>
                   </tr>
                         <%
                         }

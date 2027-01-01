@@ -1,14 +1,16 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
+<%@page import="com.nttdatacasestudy.web.Html"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
     
      <%@page import = "com.nttdatacasestudy.dto.Student" %>
      <%@page import = "com.nttdatacasestudy.dao.StudentDAO" %>
      <%@page import = "com.nttdatacasestudy.daoimpl.StudentDAOImpl" %>
      
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="ISO-8859-1">
+<%@ include file="/WEB-INF/head.jspf" %>
+<meta charset="UTF-8">
 <title>Add Student</title>
 <meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -60,7 +62,7 @@
 	else{
 		
 		%>	
-	<p style=color:red> <%=student.getUserID() %> User is not added</p>
+	<p style=color:red> <%=Html.escape(student.getUserID())%> User is not added</p>
 	<jsp:include page = "StudentLogin.jsp"></jsp:include>
 	
 <%   
