@@ -217,7 +217,7 @@
                             <i class="fas fa-check-circle me-2"></i> Browse Available Courses<br>
                             <i class="fas fa-check-circle me-2"></i> Submit Admission Requests<br>
                             <i class="fas fa-check-circle me-2"></i> Provide Feedback<br>
-                            <i class="fas fa-check-circle me-2"></i> Track Your Progress
+                            <i class="fas fa-check-circle me-2"></i> See Admission Decisions
                         </div>
                     </div>
                 </div>

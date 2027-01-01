@@ -215,7 +215,7 @@
                         <p>Manage courses, faculty and admission requests.</p>
                         <div class="mt-4">
                             <i class="fas fa-check-circle me-2"></i> Manage Course Offerings<br>
-                            <i class="fas fa-check-circle me-2"></i> Add & Update Faculty<br>
+                            <i class="fas fa-check-circle me-2"></i> Add Faculty<br>
                             <i class="fas fa-check-circle me-2"></i> Review Admission Requests<br>
                             <i class="fas fa-check-circle me-2"></i> View Student Feedback
                         </div>

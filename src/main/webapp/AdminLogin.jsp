@@ -210,10 +210,9 @@
                         <h2>System Administration</h2>
                         <p>See all institutes, students and feedback.</p>
                         <div class="mt-4">
-                            <i class="fas fa-check-circle me-2"></i> Manage All Institutes<br>
-                            <i class="fas fa-check-circle me-2"></i> Oversee Student Records<br>
-                            <i class="fas fa-check-circle me-2"></i> Monitor Course Offerings<br>
-                            <i class="fas fa-check-circle me-2"></i> Review System Analytics
+                            <i class="fas fa-check-circle me-2"></i> View and Delete Institutes<br>
+                            <i class="fas fa-check-circle me-2"></i> View Students<br>
+                            <i class="fas fa-check-circle me-2"></i> View Feedback
                         </div>
                     </div>
                 </div>
