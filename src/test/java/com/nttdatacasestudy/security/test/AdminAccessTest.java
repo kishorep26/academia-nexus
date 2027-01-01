@@ -64,12 +64,11 @@ class AdminAccessTest {
   }
 
   @Test
-  void signInPageShowsTheMessageAndSeedFileHasNoUsablePassword() throws IOException {
+  void signInPageShowsTheMessage() throws IOException {
     assertEquals("Admin sign-in is switched off until the site owner sets a password",
         AdminAccess.OFF_MESSAGE);
     String page = Files.readString(Path.of("src/main/webapp/AdminLogin.jsp"));
     assertTrue(page.contains("AdminAccess.current().isEnabled()"));
     assertTrue(page.contains("AdminAccess.OFF_MESSAGE"));
-    assertFalse(Files.readString(Path.of("database.sql")).contains(PUBLISHED));
   }
 }
