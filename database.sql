@@ -27,7 +27,8 @@ CREATE TABLE admin (
   PRIMARY KEY (adminID)
 );
 
-INSERT INTO admin VALUES ('admin','admin123');
+-- This value is not a password and can never sign in: the admin password comes only from ADMIN_PASSWORD.
+INSERT INTO admin VALUES ('admin','pbkdf2-sha256$locked');
 
 -- ============================================
 -- Table: institute
@@ -174,7 +175,7 @@ INSERT INTO feedback VALUES
 -- ============================================
 -- Login Credentials for Testing
 -- ============================================
--- Admin:     admin / admin123
+-- Admin:     set ADMIN_PASSWORD (12+ characters); off until then
 -- Student:   kish123 / kishore123
 -- Institute: 1 / ait123
 -- ============================================

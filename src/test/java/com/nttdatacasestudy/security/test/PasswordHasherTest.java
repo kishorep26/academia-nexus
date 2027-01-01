@@ -25,9 +25,9 @@ class PasswordHasherTest {
 
   @Test
   void legacyPlaintextStillVerifiesAndNeedsRehash() {
-    assertTrue(PasswordHasher.verify("admin123", "admin123"));
-    assertFalse(PasswordHasher.verify("admin12", "admin123"));
-    assertTrue(PasswordHasher.needsRehash("admin123"));
+    assertTrue(PasswordHasher.verify("legacy12", "legacy12"));
+    assertFalse(PasswordHasher.verify("legacy1", "legacy12"));
+    assertTrue(PasswordHasher.needsRehash("legacy12"));
   }
 
   @Test

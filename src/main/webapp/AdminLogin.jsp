@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="com.nttdatacasestudy.security.AdminAccess" %>
     <!DOCTYPE html>
     <html lang="en">
 
@@ -227,6 +228,7 @@
                             <p>Secure access to administrative dashboard</p>
                         </div>
 
+                        <% if (AdminAccess.current().isEnabled()) { %>
                         <form method="post" action="ValidateAdmin.jsp">
                             <div class="mb-3">
                                 <label for="adminid" class="form-label">Admin ID</label>
@@ -244,6 +246,9 @@
                                 <i class="fas fa-lock me-2"></i> Secure Login
                             </button>
                         </form>
+                        <% } else { %>
+                        <div class="alert alert-warning" role="status"><%= AdminAccess.OFF_MESSAGE %>.</div>
+                        <% } %>
 
                         <div class="back-home">
                             <a href="index.jsp"><i class="fas fa-arrow-left me-1"></i> Back to Home</a>

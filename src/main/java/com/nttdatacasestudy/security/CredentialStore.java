@@ -90,32 +90,6 @@ public final class CredentialStore {
   }
 
   /**
-   * Makes sure an account's password is the given one, without rewriting a matching hash.
-   *
-   * @return true if the stored password was changed
-   */
-  public static boolean ensurePassword(Connection con, Account account, Object id, String password)
-      throws SQLException {
-    String stored;
-    try (PreparedStatement pst = con.prepareStatement(
-        "select " + account.passwordColumn + " from " + account.table + " where " + account.idColumn + " = ?")) {
-      pst.setObject(1, id);
-      try (ResultSet rs = pst.executeQuery()) {
-        if (!rs.next()) {
-          return false;
-        }
-        stored = rs.getString(1);
-      }
-    }
-    if (PasswordHasher.isHash(stored) && PasswordHasher.verify(password, stored)
-        && !PasswordHasher.needsRehash(stored)) {
-      return false;
-    }
-    updatePassword(con, account, id, password);
-    return true;
-  }
-
-  /**
    * One-time, idempotent upgrade of existing data: widens each password column so it can hold a
    * hash, then hashes every password still stored in plaintext.
    *

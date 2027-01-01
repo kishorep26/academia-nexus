@@ -32,7 +32,7 @@ class CredentialStoreTest {
       st.execute("create table institute (instituteID int primary key, instituteName varchar(30),"
           + " institutePassword varchar(15) not null)");
       st.execute("create table student (userID varchar(15) primary key, studentPassword varchar(15) not null)");
-      st.execute("insert into admin values ('admin', 'admin123')");
+      st.execute("insert into admin values ('admin', 'old-pass')");
       st.execute("insert into institute values (101, 'Alpha', 'alpha@101')");
       st.execute("insert into student values ('stu1', 'pass1')");
     }
@@ -52,7 +52,7 @@ class CredentialStoreTest {
     assertTrue(PasswordHasher.isHash(stored("select adminPassword from admin")));
     assertTrue(PasswordHasher.isHash(stored("select institutePassword from institute")));
 
-    assertTrue(CredentialStore.verify(con, Account.ADMIN, "admin", "admin123"));
+    assertTrue(CredentialStore.verify(con, Account.ADMIN, "admin", "old-pass"));
     assertTrue(CredentialStore.verify(con, Account.INSTITUTE, 101, "alpha@101"));
     assertTrue(CredentialStore.verify(con, Account.STUDENT, "stu1", "pass1"));
     assertFalse(CredentialStore.verify(con, Account.STUDENT, "stu1", "wrong"));
@@ -72,18 +72,6 @@ class CredentialStoreTest {
     }
     assertTrue(CredentialStore.verify(con, Account.STUDENT, "stu1", "pass1"));
     assertTrue(PasswordHasher.isHash(stored("select studentPassword from student")));
-  }
-
-  @Test
-  void ensurePasswordReplacesTheSeedAdminPasswordOnce() throws SQLException {
-    CredentialStore.migrate(con);
-    String strong = "a-long-random-admin-password";
-
-    assertTrue(CredentialStore.ensurePassword(con, Account.ADMIN, "admin", strong));
-    assertFalse(CredentialStore.ensurePassword(con, Account.ADMIN, "admin", strong));
-    assertFalse(CredentialStore.verify(con, Account.ADMIN, "admin", "admin123"));
-    assertTrue(CredentialStore.verify(con, Account.ADMIN, "admin", strong));
-    assertFalse(CredentialStore.ensurePassword(con, Account.ADMIN, "missing", strong));
   }
 
   private int columnSize(String table, String column) throws SQLException {

@@ -4,6 +4,7 @@
       <%@page import = "com.nttdatacasestudy.dto.Admin" %>
      <%@page import = "com.nttdatacasestudy.dao.AdminDAO" %>
      <%@page import = "com.nttdatacasestudy.daoimpl.AdminDAOImpl" %>
+     <%@page import = "com.nttdatacasestudy.security.AdminAccess" %>
     
     
 <!DOCTYPE html>
@@ -41,6 +42,7 @@ if(adminDao.validateAdminForLogin(admin))
 	response.sendRedirect("AdminDashboard.jsp");
 }
 	else{
+		if (AdminAccess.current().isEnabled()) {
 %>	
 
 <script>
@@ -48,6 +50,9 @@ $(document).ready(function(){
 swal ( 'Academia Nexus Says' ,  'Please Enter Valid Credentials!!' ,'error');
 });
 </script>
+<%
+		}
+%>
 <jsp:include page = "AdminLogin.jsp"></jsp:include>
 	
 <%   
